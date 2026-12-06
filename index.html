@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Loamline</title>
+  <meta name="description" content="Loamline - a downhill mountain biking game. Race handcrafted trails, find shortcuts, chase gold times." />
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+  <link rel="stylesheet" href="./src/ui/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="c" tabindex="0"></canvas>
+    <div id="hud" class="hidden">
+      <div class="hud-tl">
+        <div class="hud-trail"><span id="hud-trail-name">Trail</span><span id="hud-biome" class="hud-biome"></span></div>
+        <div id="hud-time" class="hud-time">0:00.00</div>
+        <div id="hud-split" class="hud-split"></div>
+        <div id="hud-best" class="hud-best"></div>
+      </div>
+      <div class="hud-tr">
+        <div class="hud-chip" title="Crashes"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="hud-crashes">0</span><small>crashes</small></div>
+        <div id="hud-cps" class="hud-cps"></div>
+        <div id="hud-relic" class="hud-relic" title="Hidden relic"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 5 6 5 10a5 5 0 0 1-10 0c0-4 2-7 5-10z" fill="currentColor"/></svg></div>
+      </div>
+      <div class="hud-bl"><span id="hud-speed">0</span><small>km/h</small></div>
+      <div id="hud-msg" class="hud-msg"></div>
+      <div id="hud-sub" class="hud-sub"></div>
+      <div id="hud-hint" class="hud-hint"></div>
+      <button id="hud-pause" class="hud-pause" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
+    </div>
+    <div id="touch" class="hidden">
+      <div class="t-left">
+        <button data-k="left" class="tbtn">&#9664;</button>
+        <button data-k="right" class="tbtn">&#9654;</button>
+      </div>
+      <div class="t-right">
+        <button data-k="brake" class="tbtn small">BRAKE</button>
+        <button data-k="jump" class="tbtn big">JUMP</button>
+        <button data-k="pedal" class="tbtn small">PEDAL</button>
+      </div>
+    </div>
+    <div id="screen" class="screen hidden"></div>
+    <div id="toasts"></div>
+    <div id="fade"></div>
+    <div id="loading">
+      <div class="load-inner">
+        <div class="logo"><span class="logo-mark"></span>LOAMLINE</div>
+        <div class="load-sub">downhill mountain biking</div>
+        <div class="load-bar"><div id="load-fill"></div></div>
+        <div id="load-text" class="load-text">Loading</div>
+        <div id="load-tip" class="load-tip"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
