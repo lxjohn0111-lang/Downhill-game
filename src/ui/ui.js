@@ -47,6 +47,18 @@ export class UI {
     this.lastSpeed = -1;
     this.isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (this.isTouch) document.body.classList.add('touch-mode');
+    // Embedded in an iframe (CrazyGames, artifact viewers) the page only gets
+    // key presses once it has focus: say so rather than ignore keys silently.
+    this.focusPill = document.createElement('div');
+    this.focusPill.className = 'focus-pill';
+    this.focusPill.textContent = 'Click to play';
+    document.body.appendChild(this.focusPill);
+    this.syncFocus = () => {
+      const loaded = this.el.loading.classList.contains('gone');
+      this.focusPill.classList.toggle('show', loaded && !this.isTouch && !document.hasFocus());
+    };
+    window.addEventListener('focus', this.syncFocus);
+    window.addEventListener('blur', this.syncFocus);
     this.el.loadTip.innerHTML = TIPS[Math.floor(Math.random() * TIPS.length)];
     this.el.pause.addEventListener('click', (e) => { e.stopPropagation(); this.g.audio.click(); this.g.pause(); });
     this.el.screen.addEventListener('click', (e) => this.onClick(e));
@@ -67,6 +79,7 @@ export class UI {
   }
   hideLoading() {
     this.el.loading.classList.add('gone');
+    this.syncFocus();
     setTimeout(() => { if (this.el.loading.classList.contains('gone')) this.el.loading.style.display = 'none'; }, 700);
   }
 

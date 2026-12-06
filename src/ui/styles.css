@@ -209,3 +209,7 @@ input[type=range] { width: 180px; accent-color: var(--accent); }
   .panel { padding: 16px 20px; }
   .panel h1 { font-size: 28px; }
 }
+
+/* shown while an embedding page has not given us keyboard focus yet */
+.focus-pill { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.96); z-index: 40; padding: 16px 30px; border-radius: 999px; background: rgba(14, 18, 16, 0.74); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.16); font-family: var(--font); font-weight: 900; font-size: 18px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream); opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; }
+.focus-pill.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }

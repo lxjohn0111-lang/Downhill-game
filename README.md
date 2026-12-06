@@ -30,6 +30,7 @@ npm install
 npm run dev     # http://localhost:5173
 npm run build   # production build in dist/
 npm run zip     # build and pack dist/ into loamline-crazygames.zip
+npm run build:artifact  # standalone build in dist-artifact/: three.js from jsDelivr, no SDK
 ```
 
 Upload `loamline-crazygames.zip` to the CrazyGames developer portal as an HTML5 game.
