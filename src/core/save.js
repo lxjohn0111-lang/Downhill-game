@@ -99,6 +99,8 @@ class SaveData {
   }
 
   saveGhost(trailId, encoded) {
+    // keep the whole save well inside the data module's storage limit
+    if (!encoded || encoded.length > 48000) return;
     try { SDK.setItem(GHOST_PREFIX + trailId, encoded); } catch (e) { /* noop */ }
   }
   loadGhost(trailId) {

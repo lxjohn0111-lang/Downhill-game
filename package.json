@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "zip": "vite build && rm -f loamline-crazygames.zip && cd dist && zip -qr ../loamline-crazygames.zip .",
+    "zip": "vite build && node scripts/singlefile.mjs dist-single && rm -f crazygames-upload/loamline-crazygames.zip && cd dist-single && zip -q ../crazygames-upload/loamline-crazygames.zip index.html",
     "build:artifact": "vite build -c vite.artifact.config.js"
   },
   "devDependencies": {

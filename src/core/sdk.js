@@ -135,20 +135,25 @@ export const SDK = {
     });
   },
 
-  // Persistent data: SDK data module when available, localStorage otherwise.
+  // Persistent data. On CrazyGames the SDK data module is the only store: it
+  // keeps progress in the player's account (and locally for guests), so it
+  // follows them across devices. localStorage is used only when the SDK is
+  // not running (local builds, other hosts), and read once as a fallback so a
+  // save made before the data module existed is not lost.
+  get cloudSave() { return !!(state.ready && sdk() && sdk().data && sdk().data.setItem); },
   getItem(key) {
-    try {
-      if (state.ready && sdk().data && sdk().data.getItem) {
+    if (SDK.cloudSave) {
+      try {
         const v = sdk().data.getItem(key);
         if (v != null) return v;
-      }
-    } catch (e) { /* noop */ }
+      } catch (e) { /* fall through to the local copy */ }
+    }
     try { return window.localStorage.getItem(key); } catch (e) { return null; }
   },
   setItem(key, value) {
-    try {
-      if (state.ready && sdk().data && sdk().data.setItem) sdk().data.setItem(key, value);
-    } catch (e) { /* noop */ }
+    if (SDK.cloudSave) {
+      try { sdk().data.setItem(key, value); return; } catch (e) { /* fall back to local */ }
+    }
     try { window.localStorage.setItem(key, value); } catch (e) { /* noop */ }
   },
 };

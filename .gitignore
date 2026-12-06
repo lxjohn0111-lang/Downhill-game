@@ -3,3 +3,5 @@ dist/
 *.zip
 .DS_Store
 dist-artifact/
+dist-single/
+!crazygames-upload/*.zip

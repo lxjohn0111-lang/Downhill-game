@@ -29,11 +29,13 @@ Touch screens get on-screen buttons; gamepads work too.
 npm install
 npm run dev     # http://localhost:5173
 npm run build   # production build in dist/
-npm run zip     # build and pack dist/ into loamline-crazygames.zip
+npm run zip     # build one self-contained index.html, zipped into crazygames-upload/
 npm run build:artifact  # standalone build in dist-artifact/: three.js from jsDelivr, no SDK
 ```
 
-Upload `loamline-crazygames.zip` to the CrazyGames developer portal as an HTML5 game.
+Upload `crazygames-upload/loamline-crazygames.zip` to the CrazyGames developer portal as an HTML5
+game. The zip holds a single `index.html` with all code and styles inlined; only the CrazyGames
+SDK script is loaded from the platform. The listing text and gameplay videos are in the same folder.
 
 ## CrazyGames SDK
 
@@ -45,5 +47,6 @@ also runs without it (locally or offline). It uses:
 - `happytime` on personal bests and gold medals
 - midgame ads between runs (at most one every 150 s), with audio muted during the ad
 - a rewarded ad to try a locked bike for one run
-- the SDK data module for saves, with `localStorage` as a fallback
+- the SDK data module for all saves (progress, settings, ghosts), so progress follows a
+  logged-in player across devices; `localStorage` is used only when the SDK is not running
 - the platform mute setting
