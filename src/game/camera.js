@@ -98,6 +98,15 @@ export class ChaseCam {
       targetLook.copy(focus).add(new THREE.Vector3(0, 0.55, 0));
       fovT = 40;
       posLambda = 3;
+      // keep the bike in the free part of the screen beside the side panel
+      const ndc = this.garageNdcX || 0;
+      if (ndc) {
+        const dx = focus.x - targetPos.x, dz = focus.z - targetPos.z;
+        const dist = Math.hypot(dx, dz) || 1;
+        const shift = -ndc * Math.tan((fovT * Math.PI) / 360) * this.cam.aspect * dist;
+        targetLook.x += (-dz / dist) * shift;
+        targetLook.z += (dx / dist) * shift;
+      }
     }
     // terrain clearance
     if (this.terrain) {

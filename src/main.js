@@ -16,7 +16,7 @@ async function main() {
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // tone mapping + sRGB in the post composite
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap; // filtered in r18x; the soft variant was folded into it
   renderer.setClearColor(0x9fb6c8, 1);
 
   const post = new PostFX(renderer);

@@ -189,7 +189,6 @@ void main(){
   float coc = diff > 0.0 ? smoothstep(focusRange, focusRange * 4.5 + 30.0, diff) : smoothstep(focusRange * 0.4, focusRange * 1.4, -diff);
   coc = clamp(coc * dofStrength, 0.0, 1.0);
   vec4 bl = texture2D(tBlur, uv);
-  coc = max(coc, bl.a * 0.5 * step(0.0, -diff + focusRange * 3.0) * 0.0);
   vec3 col = mix(sharp, bl.rgb, coc);
   col += texture2D(tBloom, uv).rgb * bloomStrength;
   col *= exposure;

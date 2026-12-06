@@ -757,11 +757,7 @@ export function buildCabin(ctx, x, z, yaw, scale = 1) {
   local.box([0, 0.48, D / 2 + 0.9], [W * 0.8, 0.08, 1.2], 0x8a6240);
   for (const px of [-W * 0.38, W * 0.38]) local.tube([px, 0, D / 2 + 1.4], [px, top - 0.2, D / 2 + 1.4], 0.07, 0.07, 0x6a4a30, 5);
   local.quad([-W * 0.45, top - 0.1, D / 2 + 0.2], [W * 0.45, top - 0.1, D / 2 + 0.2], [W * 0.45, top - 0.5, D / 2 + 1.6], [-W * 0.45, top - 0.5, D / 2 + 1.6], 0x5a4a42);
-  // woodpile
-  for (let i = 0; i < 9; i++) {
-    const row = Math.floor(i / 3), col = i % 3;
-    local.tube([-W / 2 - 0.6, 0.15 + row * 0.24, -0.5 + col * 0.26], [-W / 2 - 0.6, 0.15 + row * 0.24, -0.5 + col * 0.26 + 0.01], 0.12, 0.12, 0, 6);
-  }
+  // woodpile: split logs with pale cut ends
   for (let i = 0; i < 9; i++) {
     const row = Math.floor(i / 3), col = i % 3;
     local.tube([-W / 2 - 1.0, 0.15 + row * 0.24, -0.5 + col * 0.26], [-W / 2 - 0.2, 0.15 + row * 0.24, -0.5 + col * 0.26], 0.11, 0.11, (c, n) => (Math.abs(n.x) > 0.8 ? C(0xd8b080) : C(0x6a4a30)), 6);

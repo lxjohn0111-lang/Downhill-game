@@ -50,6 +50,8 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
 .hud-pause { pointer-events: auto; position: absolute; right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: var(--panel); color: var(--cream); cursor: pointer; padding: 8px; display: none; }
 .touch-mode .hud-pause { display: block; top: 22px; bottom: auto; right: 50%; transform: translateX(50%); }
 .touch-mode .hud-bl { display: none; }
+/* on touch screens the bottom belongs to the thumbs: hints sit up top */
+.touch-mode .hud-hint { bottom: auto; top: 76px; font-size: 14px; padding: 9px 16px; white-space: normal; max-width: min(560px, 62vw); text-align: center; }
 
 /* ---------- touch ---------- */
 #touch { position: absolute; inset: 0; pointer-events: none; }
@@ -115,7 +117,7 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
 .card.current { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(232,116,58,0.35); }
 .card .ctitle { font-weight: 900; font-size: 18px; letter-spacing: 0.03em; }
 .card .cmeta { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; font-weight: 800; opacity: 0.8; }
-.diff { display: inline-block; width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); }
+.diff { display: inline-block; width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
 .card .stars { display: flex; gap: 3px; margin-top: 10px; }
 .card .stars svg { width: 18px; height: 18px; color: rgba(255,255,255,0.18); }
 .card .stars svg.on { color: var(--gold); }
@@ -192,8 +194,18 @@ input[type=range] { width: 180px; accent-color: var(--accent); }
 .panel.side { max-width: 560px; margin-right: 2vw; }
 .panel.side .garage { grid-template-columns: 1fr 1fr; }
 .card.focus, .bike-item.focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(242,194,58,0.4); }
-@media (max-width: 900px) {
+/* portrait / narrow: bottom sheet under the bike */
+@media (max-width: 900px) and (min-aspect-ratio: 1/1) {
+  .panel.side { max-width: 56vw; max-height: 94vh; padding: 16px 18px; }
+  .panel.side .garage { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) and (max-aspect-ratio: 1/1) {
   .screen.side { justify-content: center; align-items: flex-end; background: linear-gradient(180deg, rgba(10,14,12,0) 20%, rgba(10,14,12,0.6) 50%); }
   .panel.side { max-height: 62vh; margin: 0; }
   .panel.side .garage { grid-template-columns: 1fr; }
+}
+/* short landscape phones: tighter panels so more fits on screen */
+@media (max-height: 480px) {
+  .panel { padding: 16px 20px; }
+  .panel h1 { font-size: 28px; }
 }

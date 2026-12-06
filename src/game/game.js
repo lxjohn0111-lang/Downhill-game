@@ -135,6 +135,7 @@ export class Game {
     this.post.setSize(w * pr, h * pr);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    if (this.cam && this.cam.mode === 'garage') this.frameGarage();
     // particle size scale follows the viewport height
     if (this.level) for (const p of [this.level.dust, this.level.sparkle]) p.uniforms.uScale.value = h * pr * 0.9;
   }
@@ -420,6 +421,17 @@ export class Game {
     this.ui.showHUD(false);
     this.cam.setMode('garage');
     this.ui.garage();
+    this.frameGarage();
+  }
+  // centre the bike in the screen area the garage panel leaves free
+  frameGarage() {
+    const panel = document.querySelector('#screen .panel.side');
+    let ndc = 0;
+    if (panel) {
+      const r = panel.getBoundingClientRect();
+      if (r.left > window.innerWidth * 0.3) ndc = (r.left / 2 / window.innerWidth) * 2 - 1;
+    }
+    this.cam.garageNdcX = ndc;
   }
   chooseBike(id) {
     if (!Save.isBikeUnlocked(id)) return;
