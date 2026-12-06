@@ -45,6 +45,27 @@ export async function initSDK() {
   }
 }
 
+// Ad callbacks that always restore the "ad playing" flag (and with it the
+// game's audio and pause state), even when an ad starts late or errors.
+function adCallbacks(onEnd) {
+  let ended = false;
+  const end = (ok) => {
+    if (state.adPlaying) {
+      state.adPlaying = false;
+      state.adListeners.forEach((fn) => fn(false));
+    }
+    if (!ended) { ended = true; onEnd(ok); }
+  };
+  return {
+    adStarted: () => {
+      state.adPlaying = true;
+      state.adListeners.forEach((fn) => fn(true));
+    },
+    adFinished: () => end(true),
+    adError: () => end(false),
+  };
+}
+
 export const SDK = {
   get ready() { return state.ready; },
   get env() { return state.env; },
@@ -84,25 +105,17 @@ export const SDK = {
       if (!state.ready || now - state.lastMidgame < minGapSec) return resolve(false);
       state.lastMidgame = now;
       let done = false;
-      const finish = (ok) => {
+      const settle = (ok) => {
         if (done) return;
         done = true;
-        state.adPlaying = false;
-        state.adListeners.forEach((fn) => fn(false));
         resolve(ok);
       };
       try {
-        sdk().ad.requestAd('midgame', {
-          adStarted: () => {
-            state.adPlaying = true;
-            state.adListeners.forEach((fn) => fn(true));
-          },
-          adFinished: () => finish(true),
-          adError: () => finish(false),
-        });
-        setTimeout(() => { if (!state.adPlaying) finish(false); }, 9000);
+        sdk().ad.requestAd('midgame', adCallbacks((ok) => settle(ok)));
+        // an ad that never starts must not hold up the next run
+        setTimeout(() => { if (!state.adPlaying) settle(false); }, 9000);
       } catch (e) {
-        finish(false);
+        settle(false);
       }
     });
   },
@@ -114,25 +127,10 @@ export const SDK = {
         // Local/dev: grant the reward so the feature can be tested.
         return resolve(state.env === 'local' || !state.sdk);
       }
-      let done = false;
-      const finish = (ok) => {
-        if (done) return;
-        done = true;
-        state.adPlaying = false;
-        state.adListeners.forEach((fn) => fn(false));
-        resolve(ok);
-      };
       try {
-        sdk().ad.requestAd('rewarded', {
-          adStarted: () => {
-            state.adPlaying = true;
-            state.adListeners.forEach((fn) => fn(true));
-          },
-          adFinished: () => finish(true),
-          adError: () => finish(false),
-        });
+        sdk().ad.requestAd('rewarded', adCallbacks(resolve));
       } catch (e) {
-        finish(false);
+        resolve(false);
       }
     });
   },
